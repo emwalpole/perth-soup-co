@@ -1,4 +1,13 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { getEmailLink } from '$lib/email-obfuscation';
+
+	let emailAddress = null;
+
+	onMount(() => {
+		emailAddress = getEmailLink();
+	});
+
 	import ListBlock from '$lib/components/ListBlock.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import IconRow from '$lib/components/IconRow.svelte';
@@ -182,16 +191,24 @@
 			</div>
 		</section>
 
-		<section class="w-[80%] max-w-[500px] border border-black rounded-lg bg-[#ffcb05]">
-			<h2 class="mt-3 px-3 font-extrabold">{m.buy_company_header()}</h2>
-			<div class="flex p-6 rounded-lg justify-center">
-				{m.buy_company()}
-			</div>
-		</section>
-
 		<section class="w-[80%] max-w-[500px]">
-			<p class="font-heading pt-4 pb-2 font-extrabold text-[24px]">{m.enquiries()}:</p>
-			<p class="font-extrabold">info@perthsoup.ca</p>
+			<p class="font-heading pt-4 pb-2 font-extrabold text-[24px]">
+				{m.enquiries()}:
+			</p>
+
+			{#if emailAddress}
+				<a
+					href={emailAddress.href}
+					class="font-extrabold email hover:underline underline-offset-4"
+					aria-label="Email Perth Soup Company"
+				>
+					{emailAddress.email}
+				</a>
+			{:else}
+				<span class="font-extrabold email">
+					Email Perth Soup Company
+				</span>
+			{/if}
 		</section>
 
 		<section class="w-[80%] max-w-[500px]">
