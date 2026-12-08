@@ -215,12 +215,6 @@
 			<Accordion title={About.title} paragraphs={About.text} />
 		</section>
 
-		<section>
-			<p class="font-heading font-semibold text-xl">"{m.closing_00()}"</p>
-			<p>{m.closing_01()}</p>
-			<p>- Chef Kim -</p>
-		</section>
-
 		<footer class="pb-6">&copy; {m.copyright({ currentYear: year })}</footer>
 	</div>
 </div>
