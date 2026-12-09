@@ -1,13 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { getEmailLink } from '$lib/email-obfuscation';
-
-	let emailAddress = null;
-
-	onMount(() => {
-		emailAddress = getEmailLink();
-	});
-
 	import ListBlock from '$lib/components/ListBlock.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import IconRow from '$lib/components/IconRow.svelte';
@@ -189,26 +180,6 @@
 			<div class="flex p-6 rounded-lg justify-center bg-primary-500 text-white">
 				<ListBlock items={Ingredients} type={'Ingredients'} />
 			</div>
-		</section>
-
-		<section class="w-[80%] max-w-[500px]">
-			<p class="font-heading pt-4 pb-2 font-extrabold text-[24px]">
-				{m.enquiries()}:
-			</p>
-
-			{#if emailAddress}
-				<a
-					href={emailAddress.href}
-					class="font-extrabold email hover:underline underline-offset-4"
-					aria-label="Email Perth Soup Company"
-				>
-					{emailAddress.email}
-				</a>
-			{:else}
-				<span class="font-extrabold email">
-					Email Perth Soup Company
-				</span>
-			{/if}
 		</section>
 
 		<section class="w-[80%] max-w-[500px]">
